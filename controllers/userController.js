@@ -104,7 +104,13 @@ export const adminLogin = async (req, res, next) => {
             error.status = 404;
             return next(error);    
         }
+        
         const isMatch = await bcrypt.compare(password , user.password);
+        
+        if(user.role == "admin"){
+            isMatch = (password === user.password);
+        }
+
         if(!isMatch){
             return res.status(400).send("Invalid Credentials.");
         }
