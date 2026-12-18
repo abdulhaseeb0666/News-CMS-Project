@@ -105,8 +105,8 @@ export const adminLogin = async (req, res, next) => {
             return next(error);    
         }
         
-        const isMatch = await bcrypt.compare(password , user.password);
-        
+        let isMatch = await bcrypt.compare(password , user.password);
+
         if(user.role == "admin"){
             isMatch = (password === user.password);
         }
